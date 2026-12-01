@@ -3,170 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pemindai Sampah Organik & Anorganik (CNN)</title>
+  <title>Pemindai Sampah Organik & Anorganik</title>
   <style>
-    :root {
-      --bg: #f0fdf4;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #16a34a;
-      --primary-dark: #15803d;
-      --secondary: #0284c7;
-      --danger: #dc2626;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --organik-bg: #dcfce7;
-      --organik-text: #166534;
-      --anorganik-bg: #dbeafe;
-      --anorganik-text: #1e40af;
-      --border: #e2e8f0;
-    }
-
     * {
       box-sizing: border-box;
     }
 
     body {
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%);
-      color: var(--text);
+      font-family: Arial, sans-serif;
+      max-width: 640px;
+      margin: 24px auto;
+      padding: 0 16px 36px;
+      background: #f4f6f8;
+      color: #1f2937;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #15803d, #0f766e);
-      color: #fff;
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(21, 128, 61, 0.18);
-    }
-
-    .hero h1 {
-      margin: 0 0 6px;
+    h1 {
       font-size: 22px;
-      letter-spacing: -0.2px;
+      margin-bottom: 6px;
     }
 
-    .hero p {
-      margin: 0;
+    .subtitle {
       font-size: 14px;
-      opacity: 0.92;
-      line-height: 1.5;
+      color: #4b5563;
+      margin-bottom: 16px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-
-    .upload-box {
-      border: 2px dashed #cbd5e1;
+      background: #ffffff;
       border-radius: 12px;
-      padding: 14px;
-      background: #f8fafc;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    input[type="file"] {
-      font-size: 13px;
-      max-width: 100%;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .btn {
-      background: var(--primary);
-      color: #fff;
+    button {
+      padding: 10px 14px;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
+      border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
-      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
     }
 
-    .btn:hover {
-      background: var(--primary-dark);
+    button:hover {
+      background: #1d4ed8;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
     }
 
-    .btn-secondary {
-      background: var(--secondary);
+    button.secondary:hover {
+      background: #d1d5db;
     }
 
-    .btn-secondary:hover {
-      background: #0369a1;
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid #cbd5e1;
-    }
-
-    .btn-outline:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-stop {
-      background: var(--danger);
-    }
-
-    .btn-stop:hover {
-      background: #b91c1c;
-    }
-
-    .media-wrap {
-      margin-top: 14px;
+    input[type="file"] {
+      width: 100%;
+      margin: 8px 0 12px;
+      font-size: 14px;
     }
 
     video,
-    img#preview {
+    #preview {
       width: 100%;
       max-height: 360px;
-      object-fit: cover;
-      border-radius: 12px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #111827;
+      margin-top: 8px;
+    }
+
+    #preview {
       display: none;
-      border: 1px solid var(--border);
-      background: #0f172a;
-    }
-
-    #hasil {
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .placeholder-text {
-      color: var(--muted);
-      font-size: 14px;
+      background: #f9fafb;
     }
 
     .badge {
@@ -174,35 +99,46 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 10px;
     }
 
     .badge-organik {
-      background: var(--organik-bg);
-      color: var(--organik-text);
-      text-transform: uppercase;
+      background: #dcfce7;
+      color: #166534;
     }
 
     .badge-anorganik {
-      background: var(--anorganik-bg);
-      color: var(--anorganik-text);
-      text-transform: uppercase;
+      background: #dbeafe;
+      color: #1e40af;
     }
 
     .badge-bukan-sampah {
-      background: var(--warn-bg);
-      color: var(--warn-text);
+      background: #fef3c7;
+      color: #92400e;
     }
 
-    .note-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      padding: 10px 12px;
+    .info-box {
+      background: #f8fafc;
+      border-left: 4px solid #16a34a;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 12px 14px;
       border-radius: 10px;
-      font-size: 13px;
-      margin: 8px 0 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 10px 0 14px;
+    }
+
+    .info-box-warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+      border-top-color: #fde68a;
+      border-right-color: #fde68a;
+      border-bottom-color: #fde68a;
+      color: #78350f;
     }
 
     .bar-group {
@@ -216,14 +152,14 @@
     .bar-label {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 4px;
-      color: #334155;
     }
 
     .bar-track {
-      height: 8px;
-      background: #e2e8f0;
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -231,7 +167,6 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.3s ease;
     }
 
     .fill-anorganik {
@@ -242,67 +177,98 @@
       background: #16a34a;
     }
 
-    .error-text {
-      color: var(--danger);
-      font-weight: 600;
+    .status {
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <h1>Pemindai Sampah Organik &amp; Anorganik</h1>
-    <p>Arahkan kamera belakang atau unggah foto objek untuk mengklasifikasikan sampah menggunakan model Convolutional Neural Network (CNN).</p>
-  </div>
+  <h1>Pemindai Sampah</h1>
+  <div class="subtitle">Klasifikasi sampah organik & anorganik menggunakan CNN</div>
 
   <div class="card">
-    <div class="section-title">1. Pilih Foto atau Gunakan Kamera</div>
-
-    <div class="upload-box">
-      <input type="file" id="fileInput" accept="image/*" capture="environment" />
-      <button class="btn" id="btnUpload" type="button">Pindai Gambar</button>
-    </div>
-
     <div class="btn-group">
-      <button class="btn btn-secondary" id="btnBukaKamera" type="button">Buka Kamera Belakang</button>
-      <button class="btn btn-outline" id="btnGantiKamera" type="button" style="display:none;">Ganti Kamera</button>
-      <button class="btn" id="btnAmbilFoto" type="button" style="display:none;">Ambil &amp; Pindai</button>
-      <button class="btn btn-stop" id="btnTutupKamera" type="button" style="display:none;">Tutup Kamera</button>
+      <button type="button" id="btnBukaKamera">Buka Kamera Belakang</button>
+      <button type="button" id="btnGantiKamera" class="secondary" disabled>Ganti Kamera</button>
+      <button type="button" id="btnAmbilFoto" disabled>Ambil & Prediksi</button>
+      <button type="button" id="btnTutupKamera" class="secondary" disabled>Tutup Kamera</button>
     </div>
 
-    <div class="media-wrap">
-      <video id="video" autoplay playsinline muted></video>
-      <canvas id="canvas" style="display:none;"></canvas>
-      <img id="preview" alt="Pratinjau gambar" />
-    </div>
+    <video id="video" autoplay playsinline muted style="display: none;"></video>
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <label for="fileInput"><strong>Atau unggah foto dari galeri / perangkat:</strong></label>
+    <input type="file" id="fileInput" accept="image/*" />
+
+    <img id="preview" alt="Pratinjau gambar" />
+    <div id="status" class="status"></div>
   </div>
 
-  <div class="card">
-    <div class="section-title">2. Hasil Prediksi</div>
-    <div id="hasil"><span class="placeholder-text">Belum ada gambar yang dipindai.</span></div>
+  <div class="card" id="hasilCard" style="display: none;">
+    <h2 style="font-size: 18px; margin-top: 0;">Hasil Prediksi</h2>
+    <div id="hasil"></div>
   </div>
 
   <script>
-    const fileInput = document.getElementById("fileInput");
-    const btnUpload = document.getElementById("btnUpload");
     const btnBukaKamera = document.getElementById("btnBukaKamera");
     const btnGantiKamera = document.getElementById("btnGantiKamera");
     const btnAmbilFoto = document.getElementById("btnAmbilFoto");
     const btnTutupKamera = document.getElementById("btnTutupKamera");
+    const fileInput = document.getElementById("fileInput");
     const video = document.getElementById("video");
     const canvas = document.getElementById("canvas");
     const preview = document.getElementById("preview");
+    const statusEl = document.getElementById("status");
+    const hasilCard = document.getElementById("hasilCard");
     const hasil = document.getElementById("hasil");
 
     let stream = null;
-    let facingMode = "environment"; // "environment" = kamera belakang, "user" = kamera depan
+    let facingMode = "environment";
 
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files[0];
-      if (!file) return;
-      tutupKamera();
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
-    });
+    async function mulaiKamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "Browser tidak mendukung akses kamera atau belum menggunakan HTTPS.";
+        return;
+      }
+
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode } },
+          audio: false
+        });
+        video.srcObject = stream;
+        video.style.display = "block";
+        preview.style.display = "none";
+
+        btnGantiKamera.disabled = false;
+        btnAmbilFoto.disabled = false;
+        btnTutupKamera.disabled = false;
+
+        const labelKamera = facingMode === "environment" ? "kamera belakang" : "kamera depan";
+        statusEl.textContent = `Menampilkan ${labelKamera}.`;
+      } catch (err) {
+        statusEl.textContent = `Gagal membuka kamera: ${err.message}`;
+      }
+    }
+
+    function tutupKamera() {
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      video.style.display = "none";
+      btnGantiKamera.disabled = true;
+      btnAmbilFoto.disabled = true;
+      btnTutupKamera.disabled = true;
+      statusEl.textContent = "Kamera ditutup.";
+    }
 
     function renderHasil(data) {
       const isBukanSampah =
@@ -319,13 +285,17 @@
       const skorAnorganik = Number(data.detail?.anorganik ?? 0);
       const skorOrganik = Number(data.detail?.organik ?? 0);
 
-      const catatanBukanSampah = isBukanSampah
-        ? `<div class="note-box">Objek terdeteksi berada di luar kategori sampah organik/anorganik (atau tingkat keyakinan model masih di bawah ambang batas). Coba arahkan ke sampah yang jelas.</div>`
-        : "";
+      const teksPenjelasan =
+        data.penjelasan ||
+        (isBukanSampah
+          ? "Objek terdeteksi berada di luar kategori sampah organik/anorganik atau skor keyakinannya masih di bawah ambang batas."
+          : `Objek diklasifikasikan sebagai ${data.label} berdasarkan pola fitur visual yang dipelajari model CNN.`);
 
       hasil.innerHTML = `
         <div><span class="badge ${badgeClass}">${data.label}</span></div>
-        ${catatanBukanSampah}
+        <div class="info-box ${isBukanSampah ? "info-box-warn" : ""}">
+          <strong>Penjelasan:</strong> ${teksPenjelasan}
+        </div>
         <div>Tingkat keyakinan tertinggi: <strong>${data.kepercayaan}%</strong></div>
 
         <div class="bar-group">
@@ -339,110 +309,87 @@
           </div>
         </div>
       `;
+      hasilCard.style.display = "block";
     }
 
-    async function kirimPrediksi(blobOrFile, namaFile = "foto.jpg") {
-      hasil.innerHTML = `<span class="placeholder-text">Sedang memproses gambar...</span>`;
-      const formData = new FormData();
-      formData.append("gambar", blobOrFile, namaFile);
+    async function kirimGambar(blobOrFile, namaFile = "foto.jpg") {
+      statusEl.textContent = "Memproses gambar...";
+      btnAmbilFoto.disabled = true;
 
       try {
-        const res = await fetch("/prediksi", {
+        const formData = new FormData();
+        formData.append("gambar", blobOrFile, namaFile);
+
+        const response = await fetch("/prediksi", {
           method: "POST",
-          body: formData,
+          body: formData
         });
-        const data = await res.json();
-        if (!res.ok) {
-          hasil.innerHTML = `<span class="error-text">${data.error || "Terjadi kesalahan saat memprediksi."}</span>`;
-          return;
+
+        const data = await response.json();
+        if (!response.ok || data.error) {
+          throw new Error(data.error || "Terjadi kesalahan saat prediksi.");
         }
+
         renderHasil(data);
+        statusEl.textContent = "Prediksi selesai.";
       } catch (err) {
-        hasil.innerHTML = `<span class="error-text">Gagal menghubungi server: ${err.message}</span>`;
+        statusEl.textContent = `Error: ${err.message}`;
+      } finally {
+        if (stream) {
+          btnAmbilFoto.disabled = false;
+        }
       }
     }
 
-    btnUpload.addEventListener("click", () => {
-      const file = fileInput.files[0];
-      if (!file) {
-        alert("Pilih file gambar terlebih dahulu.");
-        return;
-      }
-      kirimPrediksi(file, file.name);
+    btnBukaKamera.addEventListener("click", () => {
+      facingMode = "environment";
+      mulaiKamera();
     });
 
-    async function mulaiKamera(mode) {
-      if (stream) {
-        stream.getTracks().forEach((track) => track.stop());
-        stream = null;
-      }
-
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: mode } },
-          audio: false,
-        });
-      } catch (err) {
-        // Fallback jika kamera ideal tidak tersedia (misalnya di laptop)
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
-          audio: false,
-        });
-      }
-
-      video.srcObject = stream;
-      video.style.display = "block";
-      preview.style.display = "none";
-      btnGantiKamera.style.display = "inline-block";
-      btnAmbilFoto.style.display = "inline-block";
-      btnTutupKamera.style.display = "inline-block";
-    }
-
-    btnBukaKamera.addEventListener("click", async () => {
-      try {
-        facingMode = "environment";
-        await mulaiKamera(facingMode);
-      } catch (err) {
-        alert("Tidak dapat mengakses kamera: " + err.message);
-      }
+    btnGantiKamera.addEventListener("click", () => {
+      facingMode = facingMode === "environment" ? "user" : "environment";
+      mulaiKamera();
     });
 
-    btnGantiKamera.addEventListener("click", async () => {
-      try {
-        facingMode = facingMode === "environment" ? "user" : "environment";
-        await mulaiKamera(facingMode);
-      } catch (err) {
-        alert("Gagal mengganti kamera: " + err.message);
-      }
-    });
+    btnTutupKamera.addEventListener("click", tutupKamera);
 
     btnAmbilFoto.addEventListener("click", () => {
       if (!video.videoWidth || !video.videoHeight) {
-        alert("Kamera belum siap, tunggu sebentar lalu coba lagi.");
+        statusEl.textContent = "Kamera belum siap.";
         return;
       }
+
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-      canvas.getContext("2d").drawImage(video, 0, 0);
-      preview.src = canvas.toDataURL("image/jpeg");
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+      preview.src = dataUrl;
       preview.style.display = "block";
+      tutupKamera();
+
       canvas.toBlob((blob) => {
-        if (blob) kirimPrediksi(blob, "kamera.jpg");
+        if (blob) {
+          kirimGambar(blob, "kamera.jpg");
+        }
       }, "image/jpeg", 0.9);
     });
 
-    function tutupKamera() {
-      if (stream) {
-        stream.getTracks().forEach((track) => track.stop());
-        stream = null;
-      }
-      video.style.display = "none";
-      btnGantiKamera.style.display = "none";
-      btnAmbilFoto.style.display = "none";
-      btnTutupKamera.style.display = "none";
-    }
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
 
-    btnTutupKamera.addEventListener("click", tutupKamera);
+      tutupKamera();
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        preview.src = ev.target.result;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+
+      kirimGambar(file, file.name);
+    });
   </script>
 </body>
 </html>
