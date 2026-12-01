@@ -1,15 +1,18 @@
 import io
+import os
 import numpy as np
 from PIL import Image
 from flask import Flask, render_template, request, jsonify
 import tensorflow as tf
-import os
 
 app = Flask(__name__)
 
 IMG_SIZE = (128, 128)
 # Urutan kelas sesuai urutan folder alfabetis di dataset/ (anorganik, organik)
 CLASS_NAMES = ["anorganik", "organik"]
+
+# Ambang batas kepercayaan (%) untuk mendeteksi objek di luar kelas sampah
+CONFIDENCE_THRESHOLD = 65.0
 
 model = tf.keras.models.load_model("model_sampah.keras")
 
@@ -40,20 +43,29 @@ def prediksi():
         data_gambar = siapkan_gambar(file.read())
         preds = model.predict(data_gambar, verbose=0)[0]
         idx = int(np.argmax(preds))
-        label = CLASS_NAMES[idx]
         kepercayaan = float(preds[idx]) * 100
 
+        detail_skor = {
+            CLASS_NAMES[i]: round(float(preds[i]) * 100, 2)
+            for i in range(len(CLASS_NAMES))
+        }
+
+        if kepercayaan < CONFIDENCE_THRESHOLD:
+            return jsonify({
+                "label": "Bukan termasuk sampah organik atau anorganik",
+                "bukan_sampah": True,
+                "kepercayaan": round(kepercayaan, 2),
+                "detail": detail_skor,
+            })
+
         return jsonify({
-            "label": label,
+            "label": CLASS_NAMES[idx],
+            "bukan_sampah": False,
             "kepercayaan": round(kepercayaan, 2),
-            "detail": {
-                CLASS_NAMES[i]: round(float(preds[i]) * 100, 2)
-                for i in range(len(CLASS_NAMES))
-            },
+            "detail": detail_skor,
         })
     except Exception as e:
         return jsonify({"error": f"Gagal memproses gambar: {str(e)}"}), 500
-
 
 
 if __name__ == "__main__":
